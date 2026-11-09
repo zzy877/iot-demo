@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT 温湿度监测看板</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>IoT 温湿度监测看板</h1>
+        <p id="dataSourceValue" class="subtitle">MQTT · 正在读取主题 · 每 2 秒一个样本</p>
+      </div>
+      <span class="sim-badge">随机模拟数据 · 非真实硬件采集</span>
+    </header>
+
+    <div id="errorBanner" class="error-banner" hidden></div>
+
+    <section class="status-row" aria-label="运行状态">
+      <div class="status-item">
+        <span class="label">MQTT 连接</span>
+        <span id="mqttStatus" class="pill pill-muted">连接中</span>
+      </div>
+      <div class="status-item">
+        <span class="label">数据新鲜度</span>
+        <span id="freshness" class="pill pill-muted">等待数据</span>
+      </div>
+      <div class="status-item">
+        <span class="label">最近更新</span>
+        <span id="updatedValue" class="status-value">--</span>
+      </div>
+      <div class="status-item">
+        <span class="label">设备</span>
+        <span id="deviceValue" class="status-value">--</span>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="实时指标">
+      <article class="metric-card">
+        <div class="metric-label">温度</div>
+        <div class="metric-value"><span id="temperatureValue">--</span><span class="unit">℃</span></div>
+        <div class="metric-foot">最近一条有效模拟样本</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">湿度</div>
+        <div class="metric-value"><span id="humidityValue">--</span><span class="unit">%RH</span></div>
+        <div class="metric-foot">最近一条有效模拟样本</div>
+      </article>
+    </section>
+
+    <section class="charts" aria-label="趋势曲线">
+      <article class="chart-card">
+        <div class="chart-head">
+          <h2>温度趋势</h2>
+          <span id="temperatureRange" class="chart-range">--</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="temperatureChart"></canvas>
+        </div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-head">
+          <h2>湿度趋势</h2>
+          <span id="humidityRange" class="chart-range">--</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="humidityChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>发布控制</h2>
+        <span id="controlHint" class="hint">正在读取控制状态...</span>
+      </div>
+      <button id="togglePause" class="button" type="button" disabled>暂停发布</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>最近数据</h2>
+        <span id="tableNote" class="hint">最多保留 100 条</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>设备</th>
+              <th>样本时间</th>
+              <th>温度</th>
+              <th>湿度</th>
+            </tr>
+          </thead>
+          <tbody id="dataTable">
+            <tr><td colspan="4" class="empty">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      数据由 publisher.js 每 2 秒随机生成，经本机 MQTT Broker 转发后由 server.js 订阅展示，不是真实传感器读数。
+    </footer>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
