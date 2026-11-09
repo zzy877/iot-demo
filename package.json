@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "pub": "node publisher.js",
+    "sub": "node subscriber.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.8",
+    "mqtt": "^5.16.1"
+  }
+}
